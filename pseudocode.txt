@@ -1,25 +1,22 @@
 program SmartParkingSystem
 kamus
     kapasitasMax, terisi, sisaSlot, pilihan : integer
-    jumlahKendaraan, i, durasi, biaya, totalPendapatan : integer
-    rataPendapatan : real
+    jumlahKendaraan, i, durasi, biaya : integer
     platNomor, jenis : string
     isMember : boolean
 algoritma
     kapasitasMax = 20
     terisi = 0
-    totalPendapatan = 0
     pilihan = 0
 
-    // WHILE LOOP: Perulangan menu utama hingga user memilih 4 (Keluar)
-    while pilihan != 4 do
+    // WHILE LOOP: Perulangan menu utama hingga user memilih 3 (Keluar)
+    while pilihan != 3 do
         sisaSlot = kapasitasMax - terisi
         output("=== SMART PARKING SYSTEM ===")
         output("Slot Tersedia: ", sisaSlot, " / ", kapasitasMax)
         output("1. Kendaraan Masuk")
         output("2. Kendaraan Keluar & Bayar")
-        output("3. Laporan Pendapatan")
-        output("4. Keluar Program")
+        output("3. Keluar Program")
         input(pilihan)
 
         if pilihan == 1 then
@@ -59,20 +56,12 @@ algoritma
                 endif
 
                 terisi = terisi - 1
-                totalPendapatan = totalPendapatan + biaya
                 output("Plat: ", platNomor, " | Total Bayar: Rp", biaya)
             else
                 output("Area parkir masih kosong")
             endif
 
-        else if pilihan == 3 then
-            output("Total Pendapatan: Rp", totalPendapatan)
-            if totalPendapatan > 0 then
-                rataPendapatan = totalPendapatan / kapasitasMax
-                output("Rata-rata per slot kapasitas: Rp", rataPendapatan)
-            endif
-
-        else if pilihan != 4 then
+        else if pilihan != 3 then
             output("Pilihan menu tidak valid")
         endif
     endwhile
